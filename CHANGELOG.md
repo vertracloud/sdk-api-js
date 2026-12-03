@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.5](https://github.com/vertracloud/sdk-api-js/compare/v0.4.4...v0.4.5) (2026-12-03)
+
+
+### Features
+
+* **moves:** read region moves of apps and databases ([c568691](https://github.com/vertracloud/sdk-api-js/commit/c5686910c6559cc45357772de565dc09e910fde2))
+
 ## [0.4.4](https://github.com/vertracloud/sdk-api-js/compare/v0.4.3...v0.4.4) (2026-11-24)
 
 
