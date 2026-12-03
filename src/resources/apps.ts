@@ -32,11 +32,13 @@ import type {
 	APIApplicationWebPublish,
 	APIApplicationWebhook,
 	APIApplicationWebhookUrl,
+	APIResourceMove,
 	APISnapshotJob,
 	ApplicationAnalyticsDimension,
 	ApplicationLanguage,
 	FileContentQuery,
 	FileListQuery,
+	ListMovesOptions,
 	PaginationMeta,
 	RESTDeleteAPIApplicationFileBody,
 	RESTGetAPIApplicationAnalyticsErrorsQuery,
@@ -381,6 +383,15 @@ export class AppsResource {
 			/** `DELETE /v1/apps/:id/deploys/webhook` — scope `apps:write`. */
 			delete: (id: string, options?: RequestOptions): Promise<void> => this.client.request({ method: "DELETE", path: `/v1/apps/${deferredPathSegment(id)}/deploys/webhook`, query: withWorkspace(options), signal: options?.signal, timeoutMs: options?.timeoutMs }),
 		},
+	};
+
+	/** Region moves of the application: read-only. Starting or canceling a move is done from the dashboard only. */
+	readonly moves = {
+		/** `GET /v1/apps/:id/moves` — scope `apps:read`. Most recent first; `limit` from 1 to 20, default 5 (outside that range `400 VALIDATION_ERROR`). */
+		list: (id: string, options?: ListMovesOptions): Promise<APIResourceMove[]> => this.client.request({ method: "GET", path: `/v1/apps/${deferredPathSegment(id)}/moves`, query: { limit: options?.limit, workspace_id: options?.workspaceId }, signal: options?.signal, timeoutMs: options?.timeoutMs }),
+
+		/** `GET /v1/apps/:id/moves/:move_id` — scope `apps:read`. `progress` is set while `running`; a move of another resource is `404 MOVE_NOT_FOUND`. */
+		get: (id: string, moveId: string, options?: RequestOptions): Promise<APIResourceMove> => this.client.request({ method: "GET", path: `/v1/apps/${deferredPathSegment(id)}/moves/${deferredPathSegment(moveId)}`, query: { workspace_id: options?.workspaceId }, signal: options?.signal, timeoutMs: options?.timeoutMs }),
 	};
 
 	readonly releases = {

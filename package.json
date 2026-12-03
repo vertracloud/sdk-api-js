@@ -51,7 +51,7 @@
 	},
 	"packageManager": "pnpm@10.34.9",
 	"dependencies": {
-		"@vertracloud/api-types": "0.7.12"
+		"@vertracloud/api-types": "0.8.2"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^1.9.4",

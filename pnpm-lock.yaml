@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@vertracloud/api-types':
-        specifier: 0.7.12
-        version: 0.7.12
+        specifier: 0.8.2
+        version: 0.8.2
     devDependencies:
       '@biomejs/biome':
         specifier: ^1.9.4
@@ -539,8 +539,8 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@vertracloud/api-types@0.7.12':
-    resolution: {integrity: sha512-lD/shkeW0Y45GRe24xvyHQbnlGaS0Adtejgk+uFPGtSvlCwSSYx3WjH5SOClMB9cMh/OSAEANGUhLQ2LztoEog==}
+  '@vertracloud/api-types@0.8.2':
+    resolution: {integrity: sha512-0PPXki3NbtwjJtKzpNkJc1Sq5jmE8AKuWMdgj773oti2/g0mTztVJ8XlCBtiC5hoe3zKQrQXpoYFiJuawoV5ug==}
 
   '@vitest/expect@2.1.9':
     resolution: {integrity: sha512-UJCIkTBenHeKT1TTlKMJWy1laZewsRIzYighyYiJKZreqtdxSos/S1t+ktRMQWu2CKqaarrkeszJx1cgC5tGZw==}
@@ -1193,7 +1193,7 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@vertracloud/api-types@0.7.12': {}
+  '@vertracloud/api-types@0.8.2': {}
 
   '@vitest/expect@2.1.9':
     dependencies:

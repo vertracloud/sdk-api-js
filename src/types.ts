@@ -13,6 +13,11 @@ export interface RequestOptions {
 	timeoutMs?: number;
 }
 
+/** Options of `moves.list`: `limit` is 1 to 20 (default 5). */
+export interface ListMovesOptions extends RequestOptions {
+	limit?: number;
+}
+
 export interface FileListQuery {
 	path?: string;
 	workspace_id?: string;

@@ -34,7 +34,7 @@ function expectedPath(template: string): string {
 }
 
 const expectedRoutes = new Set(matrix.map((r) => `${r.method} ${expectedPath(r.path)}`));
-assert.equal(expectedRoutes.size, 184, "fixture must have exactly 184 unique routes");
+assert.equal(expectedRoutes.size, 188, "fixture must have exactly 188 unique routes");
 
 // Catalog routes the SDK has no method for yet (same list as the Python SDK's `NOT_COVERED_ROUTES`):
 // move a route to `routes.matrix.json` when its method exists.
@@ -85,6 +85,8 @@ describe("routes matrix — every SDK method maps to exactly one of the frozen r
 		await client.apps.restart(FAKE);
 		await client.apps.updateConfig(FAKE, {});
 		await client.apps.delete(FAKE);
+		await client.apps.moves.list(FAKE);
+		await client.apps.moves.get(FAKE, FAKE2);
 		await client.apps.releases.list(FAKE);
 		await client.apps.releases.log(FAKE, FAKE2);
 		await client.apps.releases.previewRollback(FAKE, FAKE2);
@@ -127,6 +129,8 @@ describe("routes matrix — every SDK method maps to exactly one of the frozen r
 		await client.databases.stop(FAKE);
 		await client.databases.reset(FAKE);
 		await client.databases.delete(FAKE);
+		await client.databases.moves.list(FAKE);
+		await client.databases.moves.get(FAKE, FAKE2);
 		await client.databases.credentials.certificate.get(FAKE);
 		await client.databases.credentials.certificate.reset(FAKE);
 		await client.databases.credentials.password.reset(FAKE);
@@ -274,9 +278,9 @@ describe("routes matrix — every SDK method maps to exactly one of the frozen r
 		}
 		// (b) nothing outside the fixture was hit
 		for (const call of capturedSet) {
-			assert.ok(expectedRoutes.has(call), `unexpected call outside the 184-route matrix: ${call}`);
+			assert.ok(expectedRoutes.has(call), `unexpected call outside the 188-route matrix: ${call}`);
 		}
-		assert.equal(capturedSet.size, 184);
+		assert.equal(capturedSet.size, 188);
 	});
 });
 

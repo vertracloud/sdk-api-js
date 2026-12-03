@@ -80,6 +80,21 @@ const metrics = await client.apps.metrics(appId, { range: "24h" });
 const logs = await client.apps.logs(appId);
 ```
 
+### Region moves
+
+The moves of an app or a database are readable with an API key (`apps:read` / `databases:read`). `status` and `statusAll` carry `move_job_id`, the move in progress (`null` when there is none), next to `restore_job_id`. Starting, previewing and canceling a move are done from the dashboard only; with an API key they answer 403.
+
+```ts
+const moves = await client.apps.moves.list(appId, { limit: 5 }); // limit: 1 to 20, default 5, most recent first
+const status = await client.databases.status(dbId);
+if (status.move_job_id) {
+	const move = await client.databases.moves.get(dbId, status.move_job_id);
+	console.log(move.status, move.phase, move.progress?.percent); // queued | running | ready | rolled_back | failed | canceled
+}
+```
+
+A move of another resource is `404 MOVE_NOT_FOUND`. While a move is queued or running, writes to the resource fail with `409 MOVE_IN_PROGRESS`.
+
 ### Uploading and downloading
 
 Uploads take a `Blob` (on Node.js 20+, `openAsBlob` reads a file without loading it into memory). To download, use `downloadToFile`, which writes to disk as the bytes arrive and keeps memory constant whatever the size; `download` resolves to an `ArrayBuffer` and holds the whole file in memory, so keep it for small files.
@@ -372,11 +387,11 @@ const client = new VertraClient({ apiKey: "test", fetch: myFakeFetch });
 
 | Domain | Resource | Routes |
 |---|---|---|
-| Apps | `client.apps` (+ `.deploys`, `.releases`, `.domains`, `.network`, `.envs`, `.files`, `.analytics`) | 46 |
+| Apps | `client.apps` (+ `.deploys`, `.releases`, `.moves`, `.domains`, `.network`, `.envs`, `.files`, `.analytics`) | 48 |
 | Images | `client.images` | 13 |
 | Templates | `client.templates` (+ `.deploys`, `.shareLinks`, `.share`, `.updates`) | 32 |
 | Stacks | `client.stacks` (+ `.members`, `.bindings`, `.snapshots`) | 20 |
-| Databases | `client.databases` (+ `.credentials`) | 14 |
+| Databases | `client.databases` (+ `.credentials`, `.moves`) | 16 |
 | Snapshots | `client.snapshots`, `client.snapshotJobs` | 7 |
 | Account | `client.account` (+ `.sessions`, `.folders`, `.favorites`) | 10 |
 | Workspaces | `client.workspaces` (+ `.members`, `.roles`, `.invites`, `.actionRequests`, `.apps`, `.databases`, `.templates`, `.stacks`, `.folders`, `.favorites`) | 34 |

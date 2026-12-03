@@ -1,6 +1,21 @@
 import type { VertraClient } from "../client.js";
 import { deferredPathSegment } from "../client.js";
-import type { APIDatabase, APIDatabaseCertificate, APIDatabaseCertificateReset, APIDatabaseMetrics, APIDatabaseOperationResponse, APIDatabasePasswordReset, APIDatabaseStatus, APIDatabaseStatusShort, APIDatabaseVersions, DatabaseCreated, DatabaseType, RequestOptions } from "../types.js";
+import type {
+	APIDatabase,
+	APIDatabaseCertificate,
+	APIDatabaseCertificateReset,
+	APIDatabaseMetrics,
+	APIDatabaseOperationResponse,
+	APIDatabasePasswordReset,
+	APIDatabaseStatus,
+	APIDatabaseStatusShort,
+	APIDatabaseVersions,
+	APIResourceMove,
+	DatabaseCreated,
+	DatabaseType,
+	ListMovesOptions,
+	RequestOptions,
+} from "../types.js";
 
 export interface CreateDatabaseBody {
 	name: string;
@@ -89,6 +104,16 @@ export class DatabasesResource {
 	delete(id: string, options?: RequestOptions): Promise<string> {
 		return this.client.request({ method: "DELETE", path: `/v1/databases/${deferredPathSegment(id)}`, query: { workspace_id: options?.workspaceId }, signal: options?.signal, timeoutMs: options?.timeoutMs });
 	}
+
+	/** Region moves of the database: read-only. Starting or canceling a move is done from the dashboard only. */
+	readonly moves = {
+		/** `GET /v1/databases/:id/moves` — scope `databases:read`. Most recent first; `limit` from 1 to 20, default 5 (outside that range `400 VALIDATION_ERROR`). */
+		list: (id: string, options?: ListMovesOptions): Promise<APIResourceMove[]> => this.client.request({ method: "GET", path: `/v1/databases/${deferredPathSegment(id)}/moves`, query: { limit: options?.limit, workspace_id: options?.workspaceId }, signal: options?.signal, timeoutMs: options?.timeoutMs }),
+
+		/** `GET /v1/databases/:id/moves/:move_id` — scope `databases:read`. `progress` is set while `running`; a move of another resource is `404 MOVE_NOT_FOUND`. */
+		get: (id: string, moveId: string, options?: RequestOptions): Promise<APIResourceMove> =>
+			this.client.request({ method: "GET", path: `/v1/databases/${deferredPathSegment(id)}/moves/${deferredPathSegment(moveId)}`, query: { workspace_id: options?.workspaceId }, signal: options?.signal, timeoutMs: options?.timeoutMs }),
+	};
 
 	readonly credentials = {
 		certificate: {

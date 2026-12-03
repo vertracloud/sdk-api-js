@@ -734,5 +734,21 @@
 	{
 		"method": "DELETE",
 		"path": "/v1/stacks/:stack_id"
+	},
+	{
+		"method": "GET",
+		"path": "/v1/apps/:id/moves"
+	},
+	{
+		"method": "GET",
+		"path": "/v1/apps/:id/moves/:move_id"
+	},
+	{
+		"method": "GET",
+		"path": "/v1/databases/:id/moves"
+	},
+	{
+		"method": "GET",
+		"path": "/v1/databases/:id/moves/:move_id"
 	}
 ]
